@@ -45,7 +45,7 @@ Separating the stages exposes three independent choices: **how the graph is coar
 
 ### How the graph is coarsened
 
-We use one domain-agnostic strategy everywhere and one chemistry-aware strategy on molecules. **HAC**, hierarchical agglomerative clustering with an adjacency constraint, merges clusters bottom-up only when they share an edge, yielding tight communities of controlled size for any graph. **Motif Community (MC)** detects ring systems with SMARTS queries, merges overlapping rings, and absorbs leftover atoms where it can. Recursion continues until communities fall below a small threshold (τ = 4), so $\mathcal{H}$ is shallow on drug-like molecules (mean depth 1.13 on MOSES) and deeper on large ones (1.86 on Macrocycle).
+We use one domain-agnostic strategy everywhere and one chemistry-aware strategy on molecules. **HAC**, hierarchical agglomerative clustering with average linkage on dissimilarities derived from edge affinities, merges clusters bottom-up for any graph; a finite penalty on non-edges discourages merging non-adjacent nodes, and the cut maximizes weighted modularity. **Motif Community (MC)** detects ring systems with SMARTS queries, merges overlapping rings, and absorbs leftover atoms where it can. Recursion continues until communities fall below a small threshold (τ = 4), so $\mathcal{H}$ is shallow on drug-like molecules (mean depth 1.13 on MOSES) and deeper on large ones (1.86 on Macrocycle).
 
 <Wide n={3} title="Where the communities come from.">
   <CoarseningExplorer client:visible base={base} />
@@ -60,11 +60,11 @@ Given $\mathcal{H}$, the question is how explicit the hierarchy should be in the
 
 <div class="not-prose my-6 overflow-x-auto">
 <table class="neurips-table tok-table">
-<caption><strong>Table 1.</strong> Tokenizer characteristics. n, m, c, k are nodes, edges, cross-community edges and top-level communities; length ratios are means over the molecular benchmarks.</caption>
+<caption><strong>Table 1.</strong> Tokenizer characteristics. n, m, c, k are nodes, edges, cross-community edges and top-level communities; for HSENT, the sum counts catalog-emitting community blocks. Length ratios are means over the molecular benchmarks.</caption>
 <thead><tr><th>Tokenizer</th><th>Hierarchy</th><th>Coarsening</th><th>Cross-community edges</th><th>Token cost</th><th>Length vs SENT</th></tr></thead>
 <tbody>
 <tr><td>SENT</td><td>flat (single walk)</td><td>not used</td><td>N/A</td><td>O(n + m)</td><td>1×</td></tr>
-<tr><td>HSENT</td><td>declarative (catalog + wiring)</td><td>any</td><td>explicit bipartite block (i, j)</td><td>O(n + m + c + k²)</td><td>∼3×</td></tr>
+<tr><td>HSENT</td><td>declarative (catalog + wiring)</td><td>any</td><td>explicit bipartite block (i, j)</td><td>O(m + Σ<sub>C</sub> |C|)</td><td>∼3×</td></tr>
 <tr><td class="best">HDT</td><td>traversal-based (DFS of $\mathcal{H}$)</td><td>any</td><td>DFS back-edges (implicit)</td><td>O(n + m)</td><td>∼2×</td></tr>
 <tr><td>HDTC</td><td>traversal-based, typed blocks (R/F/S)</td><td>MC+FG only</td><td>explicit super-graph tuple</td><td>O(n + m + c)</td><td>∼2×</td></tr>
 </tbody>
@@ -91,7 +91,7 @@ We train the same GPT-2 XS backbone (≈ 11M parameters) on five molecular bench
 <Wide n={5} title="Unconditional generation across the five molecular benchmarks.">
   <ResultsChart client:visible />
   <Fragment slot="caption">
-    The paper's Table 3 and Figure 3. Means over generation seeds 42–44 from one checkpoint per model; hover a dataset for values. "Change vs SENT" is signed so that positive is better. Standard deviations, the remaining variants (HDT-MC-R, HDT-MC-FR), the training-sample reference and the novel-only protocol are in the paper's Appendix A.10 and A.12.
+    The paper's Table 3 and Figure 3. Means over generation seeds 42–44 from one checkpoint per model; hover a dataset for values. "Change vs SENT" is signed so that positive is better. Standard deviations, the remaining variants (HDT-MC-R, HDT-MC-FR), the training-sample reference and the novel-only protocol are in the paper's Appendix E.
   </Fragment>
 </Wide>
 
@@ -105,16 +105,16 @@ Randomizing the traversal across the whole hierarchy largely removes this cost. 
 
 <h2 id="beyond">Beyond molecules: hierarchy helps when it matches the data</h2>
 
-The framework only needs a coarsening, so it applies to any graph. On four non-molecular benchmarks, with the same domain-agnostic HAC, the picture is no longer uniform, and that is informative. The figure lets you feel why: turn up the community gravity and see whether the coarsening carves the graph into clean islands or into arbitrary pieces.
+The framework only needs a coarsening, so it applies to any graph. On five non-molecular benchmarks, with the same domain-agnostic HAC, the picture is no longer uniform, and that is informative. The figure lets you feel why: turn up the community gravity and see whether the coarsening carves the graph into clean islands or into arbitrary pieces.
 
 <Wide n={6} title="One graph from each non-molecular benchmark, with HAC communities.">
   <GraphZoo client:visible base={base} />
   <Fragment slot="caption">
-    A live force-directed layout. The gravity slider attracts every node toward the centroid of its community and pushes communities apart; at zero it is a plain spring layout. Proteins is a held-out D&D graph and Planar a held-out SPECTRE graph; the block-model graphs are drawn from each benchmark's generator law (the SBM draw conditioned on at least three blocks), so their planted blocks are known and can be shown. The cards summarize the paper's Section 4.4 and Tables 14, 15 and 19.
+    A live force-directed layout. The gravity slider attracts every node toward the centroid of its community and pushes communities apart; at zero it is a plain spring layout. Proteins is a held-out D&D graph and Planar a held-out SPECTRE graph; the block-model graphs are drawn from each benchmark's generator law (the SBM draw conditioned on at least three blocks), so their planted blocks are known and can be shown. The cards summarize the paper's Section 4.4 and Tables 24, 26, 30, 31 and 34.
   </Fragment>
 </Wide>
 
-On **Proteins**, HDT-HAC-R improves V.U.N. by 62.8% over SENT and reaches the lowest MMD Ratio among the methods in the paper's literature table, so the benefit does not depend on a chemical catalogue. On **Sparse SBM** it improves V.U.N. by 59.3% and cuts Degree MMD, Orbit MMD and Ratio by more than 90%. On **Planar**, where there is no community structure to find, both hierarchical configurations are worse than the flat walk on every graph MMD.
+On **Proteins**, HDT-HAC-R improves V.U.N. by 62.8% over SENT and reaches the lowest MMD Ratio among the methods in the paper's literature table, so the benefit does not depend on a chemical catalogue. On **Sparse SBM** it improves V.U.N. by 59.3% and cuts Degree MMD, Orbit MMD and Ratio by more than 90%. On **Planar**, both hierarchical configurations are worse than the flat walk on every graph MMD: the coarsening and training configurations we report do not help there, which is a limit of these configurations rather than evidence that planar graphs lack community structure.
 
 <h2 id="alignment">When the hierarchy misleads</h2>
 
@@ -123,7 +123,7 @@ The standard SBM is the instructive failure. Default HAC recovers the planted bl
 <Wide n={7} title="Over-refinement on SBM, and two ways out.">
   <SbmAlignment client:visible base={base} />
   <Fragment slot="caption">
-    One graph drawn from the SBM generator law (conditioned on at least three blocks, for legibility) under the three hierarchies of the paper's Tables 18–19 (panel A). Leaf communities are colored individually: with τ = 4 the planted blocks shatter into confetti. Raising the stopping threshold to τ = 44 leaves the blocks intact; the planted hierarchy (PH) is a privileged control that supplies the generator's own memberships during training (generation stays unconditional). Bars give validity, uniqueness, novelty and V.U.N. for -R and -FR; the dashed line is SENT.
+    One graph drawn from the SBM generator law (conditioned on at least three blocks, for legibility) under the three hierarchies of the paper's Tables 30–31 (panel A). Leaf communities are colored individually: with τ = 4 the planted blocks shatter into confetti. Raising the stopping threshold to τ = 44 leaves the blocks intact; the planted hierarchy (PH) is a privileged control that supplies the generator's own memberships during training (generation stays unconditional). Bars give validity, uniqueness, novelty and V.U.N. for -R and -FR; the dashed line is SENT.
   </Fragment>
 </Wide>
 
@@ -147,7 +147,7 @@ Numbers summarize distributions; the samples show what they look like. Below are
 <Wide n={9} title="Unconditional generation galleries.">
   <GenerationGallery client:visible base={base} />
   <Fragment slot="caption">
-    Samples from the paper's Appendix A.19 (Figures 7–15), shown for the reference, SENT, HDT-HAC-R and HDT-HAC-FR rows. Each row holds five deterministic samples drawn without replacement; generated rows use the seed-42 evaluation arm of the corresponding model, and the reference row uses the benchmark's held-out evaluation arm. Numbers beside each row are means over seeds 42–44 from the paper (Table 3 for molecules; Tables 14, 15, 19 and 21 for graphs).
+    Samples from the paper's Appendix I (Figures 8–15 and 17), shown for the reference, SENT, HDT-HAC-R and HDT-HAC-FR rows. Each row holds five deterministic samples drawn without replacement; generated rows use the seed-42 evaluation arm of the corresponding model, and the reference row uses the benchmark's held-out evaluation arm. Numbers beside each row are means over seeds 42–44 from the paper (Table 3 for molecules; Tables 24, 26, 31 and 34 for graphs).
   </Fragment>
 </Wide>
 
@@ -160,7 +160,7 @@ Numbers summarize distributions; the samples show what they look like. Below are
   </div>
   <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
     <div class="text-xs font-semibold tracking-wider text-sky-700 uppercase">When it helps</div>
-    <p class="mt-2 text-[15px] leading-relaxed text-zinc-700">When the hierarchy captures structure that is actually present: molecules, proteins, sparse block models. A mismatched coarsening (over-refined SBM) hurts, and with no structure to find (Planar) the benefit disappears.</p>
+    <p class="mt-2 text-[15px] leading-relaxed text-zinc-700">When the hierarchy captures structure that is actually present: molecules, proteins, sparse block models. A mismatched coarsening (over-refined SBM) hurts, and on Planar the configurations we report do not help.</p>
   </div>
   <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
     <div class="text-xs font-semibold tracking-wider text-sky-700 uppercase">How to make it help</div>
@@ -170,15 +170,31 @@ Numbers summarize distributions; the samples show what they look like. Below are
 
 ### Limitations
 
-Hierarchy has a computational cost. HDT's lossless coarse-before-fine encoding lengthens sequences by roughly 2× over SENT on small molecules and more on large graphs, so the same backbone spends roughly 4× the attention memory and compute; at matched training time the hierarchical variants take between a third and two-thirds of SENT's optimizer updates. The benefit also depends on the coarsening: a coarsening has to be assessed for each domain, and hierarchies do not transfer across datasets. Finally, a residual V.U.N. deficit remains on Macrocycle even with full randomization.
+Hierarchy has a computational cost. HDT's lossless coarse-before-fine encoding lengthens sequences by roughly 2× over SENT on small molecules and more on large graphs, so the quadratic attention component grows roughly fourfold; with update budgets calibrated to training time, the hierarchical variants take roughly half to two-thirds of SENT's optimizer updates on the molecular benchmarks. The benefit also depends on the coarsening: a coarsening has to be assessed for each domain, and hierarchies do not transfer across datasets. Finally, a residual V.U.N. deficit remains on Macrocycle even with full randomization.
+
+<h2 id="release">Code, checkpoints and data</h2>
+
+The [code release](https://github.com/KevinBian107/MOSAIC) rebuilds the paper's 45 tables and its summary plots from the recorded results, samples from the released checkpoints, and writes the training configuration of every reported run. The trained checkpoints, datasets and raw results are public on the Hugging Face Hub under [MOSAIC-UCSD](https://huggingface.co/MOSAIC-UCSD), as three dataset repositories pinned by revision and SHA256 in the code release.
+
+| Repository | Contents | Size |
+|---|---|---|
+| [MOSAIC_NeurIPS2026_checkpoints](https://huggingface.co/datasets/MOSAIC-UCSD/MOSAIC_NeurIPS2026_checkpoints) | 63 final PyTorch Lightning checkpoints: the 61 used in the paper and 2 earlier scaling checkpoints | 15.7 GB |
+| [MOSAIC_NeurIPS2026_data](https://huggingface.co/datasets/MOSAIC-UCSD/MOSAIC_NeurIPS2026_data) | Graph shards, HAC and Motif Community hierarchies, splits and evaluation references | 36.6 GB |
+| [MOSAIC_NeurIPS2026_results](https://huggingface.co/datasets/MOSAIC-UCSD/MOSAIC_NeurIPS2026_results) | Raw generations, metric files, logs and frozen run configurations | 12.0 GB |
+
+The checkpoints cover all ten benchmarks: SENT, HDT-HAC-R and HDT-HAC-FR everywhere, the Motif Community variants on the five molecular benchmarks, the GPT2-S scaling runs on GuacaMol and MOSES, and the threshold and planted-hierarchy controls on the block models. They are fetched and checksum-verified with `python scripts/reproduce_paper.py restore`; the repository README shows how to restore a single checkpoint and sample from it.
 
 <h2 id="citation">Citation</h2>
 
 ```bibtex
 @inproceedings{bian2026beyond,
-  title     = {{Beyond Flat Walks: Compositional Abstraction for Autoregressive Graph Generation}},
-  author    = {Bian, Kaiwen and Yang, Andrew H. and Wang, Yusu and Parviz, Ali and Mishne, Gal},
-  booktitle = {Advances in Neural Information Processing Systems},
-  year      = {2026}
+  title         = {{Beyond Flat Walks: Compositional Abstraction for Autoregressive Graph Generation}},
+  author        = {Bian, Kaiwen and Yang, Andrew H. and Wang, Yusu and Parviz, Ali and Mishne, Gal},
+  booktitle     = {Advances in Neural Information Processing Systems},
+  year          = {2026},
+  eprint        = {2611.12160},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.12160}
 }
 ```

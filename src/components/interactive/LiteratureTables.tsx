@@ -17,7 +17,7 @@ const TABLES: Record<string, { cols: string[]; rows: string[][] }> = {
     ],
   },
   GuacaMol: {
-    cols: ["Model", "Valid ↑", "Unique ↑", "Novel ↑", "KL Div ↑", "FCD ↓"],
+    cols: ["Model", "Valid ↑", "Unique ↑", "Novel ↑", "KL score ↑", "FCD ↓"],
     rows: [
       ["LSTM - SMILES∗", "95.9", "100.0", "91.2", "99.1", "0.46"],
       ["NAGVAE∗", "92.7", "95.5", "100.0", "38.4", "23.55"],

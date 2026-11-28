@@ -41,8 +41,8 @@ const VERDICTS: Record<string, Verdict> = {
   },
   planar: {
     tone: "bad",
-    head: "No hierarchy to find",
-    lines: ["Planar graphs have no community structure; HAC still cuts them, but many edges cross the cuts", "Both hierarchical configurations are worse than SENT on every graph MMD", "The coarsening must be assessed per domain"],
+    head: "Hierarchy does not help here",
+    lines: ["HAC still cuts planar graphs into communities, but the configurations we report do not improve fidelity", "Both hierarchical configurations are worse than SENT on every graph MMD", "A limit of these configurations, not evidence that planar graphs lack community structure"],
   },
 };
 const TONE = { good: "bg-emerald-50 text-emerald-800 ring-emerald-200", mixed: "bg-amber-50 text-amber-800 ring-amber-200", bad: "bg-rose-50 text-rose-800 ring-rose-200" };
@@ -315,7 +315,7 @@ export default function GraphZoo({ base }: { base: string }) {
             <div className="text-[12px] leading-relaxed text-zinc-500">
               {g.name}: {g.n} nodes, {g.edges.length} edges, {(g.trees.hac4.ch ?? []).length} top-level HAC communities;{" "}
               <b className="text-zinc-700">{crossPct}%</b> of edges cross between them.{" "}
-              {key === "proteins" ? "A held-out D&D graph." : key === "planar" ? "A held-out SPECTRE planar graph." : "Drawn from the benchmark's generator law (Table 16)."} Drag nodes to perturb the layout.
+              {key === "proteins" ? "A held-out D&D graph." : key === "planar" ? "A held-out SPECTRE planar graph." : "Drawn from the benchmark's generator law (Table 28)."} Drag nodes to perturb the layout.
             </div>
           )}
         </div>

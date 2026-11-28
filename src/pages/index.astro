@@ -20,7 +20,7 @@ const authors = [
   { name: "Kaiwen Bian", aff: "1,2", mark: "*" },
   { name: "Andrew H. Yang", aff: "1", mark: "*" },
   { name: "Yusu Wang", aff: "1", mark: "†" },
-  { name: "Ali Parviz", aff: "1", mark: "" },
+  { name: "Ali Parviz", aff: "1", mark: "†" },
   { name: "Gal Mishne", aff: "1", mark: "†" },
 ];
 const affiliations = ["University of California San Diego", "Salk Institute for Biological Studies"];
@@ -31,7 +31,7 @@ const prefix = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
 const links = [
   { name: "Paper", url: "https://arxiv.org/abs/2611.12160", icon: "ri:file-pdf-2-line" },
   { name: "Code", url: "https://github.com/KevinBian107/MOSAIC", icon: "ri:github-line" },
-  { name: "Hugging Face", url: "", icon: "ri:robot-2-line", soon: true },
+  { name: "Hugging Face", url: "https://huggingface.co/MOSAIC-UCSD", icon: "ri:robot-2-line" },
   { name: "Citation", url: "#citation", icon: "ri:double-quotes-l" },
 ];
 
@@ -46,6 +46,7 @@ const tocSections = [
   { id: "context", label: "In context" },
   { id: "samples", label: "Generated samples" },
   { id: "takeaways", label: "Takeaways" },
+  { id: "release", label: "Code & checkpoints" },
   { id: "citation", label: "Citation" },
 ];
 ---
@@ -96,23 +97,16 @@ const tocSections = [
               ))
             }
           </div>
-          <div class="mt-1.5 text-xs text-zinc-500">* Equal contribution &nbsp;·&nbsp; † Equal advising</div>
+          <div class="mt-1.5 text-xs text-zinc-500">* Equal contribution &nbsp;·&nbsp; † Equal supervision</div>
           <div class="mt-4 text-sm text-zinc-300 sm:text-base">Fortieth Conference on Neural Information Processing Systems (NeurIPS 2026), Main Track</div>
           <div class="mt-6 flex flex-wrap justify-center gap-2">
             {
-              links.map((l) =>
-                l.soon ? (
-                  <span class="flex items-center gap-2 rounded-full bg-zinc-800 px-4 py-1.5 text-sm text-zinc-400 sm:px-5 sm:py-2 sm:text-base">
-                    <Icon name={l.icon} />
-                    {l.name} <span class="text-xs">(coming soon)</span>
-                  </span>
-                ) : (
-                  <a href={l.url} class="flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm text-zinc-900 hover:bg-zinc-200 sm:px-5 sm:py-2 sm:text-base">
-                    <Icon name={l.icon} />
-                    {l.name}
-                  </a>
-                ),
-              )
+              links.map((l) => (
+                <a href={l.url} class="flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm text-zinc-900 hover:bg-zinc-200 sm:px-5 sm:py-2 sm:text-base">
+                  <Icon name={l.icon} />
+                  {l.name}
+                </a>
+              ))
             }
           </div>
         </div>
@@ -121,15 +115,16 @@ const tocSections = [
           <div>
             <h2 class="mb-3 text-lg font-semibold text-zinc-100">Abstract</h2>
             <p class="text-justify text-[0.95rem] leading-relaxed text-zinc-300">
-              Autoregressive graph generators typically linearize graphs through flat node-edge walks, which can obscure higher-order structure in large, complex
-              graphs. We introduce a <b class="text-white">hierarchical graph abstraction</b> and <b class="text-white">coarse-to-fine generation pipeline</b> that
-              separates coarsening, tokenization, and decoding. This exposes three design axes: community coarsening, hierarchical tokenization, and order
-              randomization. Across these axes, traversal-based hierarchy consistently improves distributional and structural fidelity, while its V.U.N. cost depends
-              strongly on the coarsening and randomization policy. In particular, the fidelity–V.U.N. trade-off observed under within-community randomization is
-              substantially reduced when traversal order is randomized across the full hierarchy. With a fixed backbone, training recipe, and matched training time
-              across five molecular and four non-molecular benchmarks, hierarchical serialization yields consistent distributional and structural gains on all
-              molecular datasets, while the non-molecular results show that these gains depend on how well the supplied hierarchy aligns with structure in the target
-              distribution. Together, these results characterize when and how hierarchical serialization benefits autoregressive graph generation.
+              Autoregressive graph generators typically linearize graphs through flat node-edge walks, which can obscure higher-order structure in large and
+              complex graphs. We introduce a <b class="text-white">hierarchical graph abstraction</b> and
+              <b class="text-white">coarse-to-fine generation pipeline</b> that separates coarsening, tokenization, and decoding. This exposes three design axes:
+              community coarsening, hierarchical tokenization, and order randomization. Across these axes, traversal-based hierarchy consistently improves
+              distributional and structural fidelity, while its V.U.N. cost depends strongly on the coarsening and randomization policy. In particular, the
+              fidelity–V.U.N. trade-off observed under within-community randomization is substantially reduced when traversal order is randomized across the full
+              hierarchy. With a fixed backbone, training protocol, and matched training time across five molecular and five non-molecular benchmarks, hierarchical
+              serialization yields consistent distributional and structural gains on all molecular datasets, while the non-molecular results further show that these
+              gains depend on how well the supplied hierarchy aligns with structure in the target distribution. Together, these results characterize when and how
+              hierarchical serialization benefits autoregressive graph generation.
             </p>
           </div>
           <div>

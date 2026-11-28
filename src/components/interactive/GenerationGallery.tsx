@@ -3,7 +3,7 @@ import { Pills } from "./TokenTape";
 import { asset } from "./shared";
 
 /**
- * Unconditional generation galleries (paper Appendix A.19, Figures 7-15),
+ * Unconditional generation galleries (paper Appendix I, Figures 8-15 and 17),
  * restricted to the held-out reference, SENT, HDT-HAC-R and HDT-HAC-FR rows.
  * Cells are cut from the camera-ready figures by
  * scripts/website/extract_gallery_cells.py; red-framed cells in the paper
@@ -28,7 +28,7 @@ const ROW_STYLE: Record<string, { color: string; sub: string }> = {
   "HDT-HAC-FR": { color: "#ea580c", sub: "ours · hierarchy-wide" },
 };
 
-// Headline numbers per dataset and model, from the paper (Table 3; Tables 14, 15, 19, 21).
+// Headline numbers per dataset and model, from the paper (Table 3; Tables 24, 26, 31, 34).
 const STATS: Record<string, Record<string, string>> = {
   guacamol: { SENT: "V.U.N. 0.965 · FCD 1.80", "HDT-HAC-R": "V.U.N. 0.931 · FCD 0.87", "HDT-HAC-FR": "V.U.N. 0.961 · FCD 0.99" },
   moses: { SENT: "V.U.N. 0.967 · FCD 0.70", "HDT-HAC-R": "V.U.N. 0.929 · FCD 0.25", "HDT-HAC-FR": "V.U.N. 0.956 · FCD 0.26" },

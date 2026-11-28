@@ -3,7 +3,7 @@
   "key": "guacamol",
   "label": "GuacaMol",
   "kind": "molecule",
-  "figure": 7,
+  "figure": 8,
   "rows": [
    {
     "label": "Reference",
@@ -111,7 +111,7 @@
   "key": "moses",
   "label": "MOSES",
   "kind": "molecule",
-  "figure": 8,
+  "figure": 9,
   "rows": [
    {
     "label": "Reference",
@@ -219,7 +219,7 @@
   "key": "coconut2",
   "label": "COCONUT 2.0",
   "kind": "molecule",
-  "figure": 9,
+  "figure": 10,
   "rows": [
    {
     "label": "Reference",
@@ -327,7 +327,7 @@
   "key": "geom_drugs",
   "label": "GEOM-Drugs",
   "kind": "molecule",
-  "figure": 10,
+  "figure": 11,
   "rows": [
    {
     "label": "Reference",
@@ -435,7 +435,7 @@
   "key": "macrocycle",
   "label": "Macrocycle",
   "kind": "molecule",
-  "figure": 11,
+  "figure": 12,
   "rows": [
    {
     "label": "Reference",
@@ -543,7 +543,7 @@
   "key": "proteins",
   "label": "Proteins",
   "kind": "graph",
-  "figure": 12,
+  "figure": 13,
   "rows": [
    {
     "label": "Reference",
@@ -651,7 +651,7 @@
   "key": "planar",
   "label": "Planar",
   "kind": "graph",
-  "figure": 13,
+  "figure": 14,
   "rows": [
    {
     "label": "Reference",
@@ -759,7 +759,7 @@
   "key": "sbm",
   "label": "SBM",
   "kind": "graph",
-  "figure": 14,
+  "figure": 15,
   "rows": [
    {
     "label": "Reference",
@@ -867,7 +867,7 @@
   "key": "ssbm",
   "label": "Sparse SBM",
   "kind": "graph",
-  "figure": 15,
+  "figure": 17,
   "rows": [
    {
     "label": "Reference",
