@@ -12,12 +12,12 @@ The page walks through the paper with interactive figures instead of re-hosting 
 | `src/content.mdx` | Narrative and figure placement |
 | `src/components/interactive/` | React figures: `HeroGravity`, `FlatVsHier`, `PipelineExplorer`, `CoarseningExplorer`, `RandomizationExplorer`, `ResultsChart`, `GraphZoo`, `SbmAlignment`, `LiteratureTables`, `GenerationGallery` |
 | `src/components/interactive/shared.ts` | Data loading, palettes, geometry helpers |
-| `public/gallery/` | Generation-gallery cells (paper Appendix A.19) cut from the camera-ready PDF by `scripts/website/extract_gallery_cells.py`; shown by `GenerationGallery.tsx` |
+| `public/gallery/` | Generation-gallery cells (paper Appendix I, Figures 8–15 and 17 in arXiv:2611.12160) cut from the camera-ready PDF by `scripts/website/extract_gallery_cells.py`; shown by `GenerationGallery.tsx` |
 | `public/data/{molecules,graphs}.json` | Exported tokenizations, partition trees and graphs (fetched lazily) |
 
 ## Regenerating the data
 
-From the MOSAIC repository root, in the `mosaic` conda env:
+The export scripts (`scripts/website/`) currently live on the `kevin-figure-edit` branch of the MOSAIC repository, not on `main`. From that checkout's root, in the `mosaic` conda env:
 
 ```bash
 python scripts/website/export_website_data.py --out-dir MOSAIC-website/public/data

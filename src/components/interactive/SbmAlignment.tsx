@@ -3,7 +3,7 @@ import { Pills } from "./TokenTape";
 import { COMMUNITY_PALETTE, blobPath, fitPoints, useGraphs, walkTree, type P, type TreeNode } from "./shared";
 
 /**
- * SBM deep dive (paper Tables 18-19, panel A). The same SBM graph under three
+ * SBM deep dive (paper Tables 30-31, panel A). The same SBM graph under three
  * hierarchies: default HAC (τ = 4), HAC with τ = 44, and the planted blocks
  * (PH, a privileged control). Leaves are colored individually so
  * over-refinement shows up as confetti.
@@ -99,7 +99,7 @@ export default function SbmAlignment({ base }: { base: string }) {
           </div>
           <Bars title="HDT -R (within-community randomization)" vals={st.R} />
           <Bars title="HDT -FR (hierarchy-wide randomization)" vals={st.FR} />
-          <div className="text-[11px] text-zinc-500">Dashed line: SENT (V.U.N. 0.669). Stats over the 128 training graphs; V.U.N. means over seeds 42–44 (paper Tables 18–19).</div>
+          <div className="text-[11px] text-zinc-500">Dashed line: SENT (V.U.N. 0.669). Stats over the 128 training graphs; V.U.N. means over seeds 42–44 (paper Tables 30–31).</div>
         </div>
       </div>
     </div>
